@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="AutoCAD"
+                    Name="ANCAD_Latex2CAD" Description="LaTeX formulas as AutoCAD blocks"
+                    UpgradeCode="{715FD96D-FB93-4DE4-9A19-338511C948F7}">
+  <CompanyDetails Name="ANCAD_Latex2CAD" />
+  <Components>
+    <ComponentEntry AppName="ANCAD_Latex2CAD.2020" AppType=".Net"
+                    ModuleName="./Contents/AutoCAD2020/AncAd.Latex2Cad.dll"
+                    LoadOnAutoCADStartup="True">
+      <RuntimeRequirements OS="Win64" Platform="AutoCAD" SeriesMin="R23.1" SeriesMax="R23.1" />
+    </ComponentEntry>
+    <ComponentEntry AppName="ANCAD_Latex2CAD.2021-2024" AppType=".Net"
+                    ModuleName="./Contents/AutoCAD2021-2024/AncAd.Latex2Cad.dll"
+                    LoadOnAutoCADStartup="True">
+      <RuntimeRequirements OS="Win64" Platform="AutoCAD" SeriesMin="R24.0" SeriesMax="R24.3" />
+    </ComponentEntry>
+  </Components>
+</ApplicationPackage>

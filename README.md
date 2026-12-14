@@ -2,7 +2,11 @@
 
 Команда `LATEX2CAD` преобразует математические формулы LaTeX в блоки AutoCAD из редактируемых объектов `DBText` и `Line`. Дроби, корни и индексы используют координаты и размеры из дерева разметки WpfMath.
 
-## Сборка и загрузка
+## Ручная установка
+
+Скачайте архив `ANCAD_Latex2CAD-manual-install-v<версия>.zip` из раздела [Releases](https://github.com/veb86/ANCAD_Latex2CAD/releases). Распакуйте его и скопируйте папку `ANCAD_Latex2CAD.bundle` в `%APPDATA%\Autodesk\ApplicationPlugins`. Права администратора не нужны. При следующем запуске AutoCAD 2020–2024 загрузит сборку для своей версии. [Полная инструкция по установке, обновлению и удалению](packaging/INSTALL.md)
+
+## Сборка и загрузка из исходников
 
 Плагин предназначен для 64-разрядного AutoCAD под Windows с .NET Framework 4.8. Для AutoCAD 2020 установите .NET Framework 4.8, если он ещё отсутствует. Один исходный код собирается с двумя версиями SDK по [таблице совместимости Autodesk](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-Customization/files/GUID-A6C680F2-DE2E-418A-A182-E4884073338A.htm).
 
@@ -15,6 +19,17 @@ dotnet build src/AncAd.Latex2Cad -c Release -p:AutoCADSdkVersion=23.1.0 -o artif
 ```
 
 Поместите `AncAd.Latex2Cad.dll`, `WpfMath.dll` и `XamlMath.Shared.dll` из нужного каталога сборки в одну доверенную папку AutoCAD. Выполните `NETLOAD` и выберите `AncAd.Latex2Cad.dll`.
+
+## Подготовка выпуска
+
+В Windows с .NET SDK 10 и Python 3 выполните следующие команды, чтобы создать и проверить ZIP локально.
+
+```powershell
+python scripts/package_release.py v1.0.0
+python examples/verify_release.py artifacts/ANCAD_Latex2CAD-manual-install-v1.0.0.zip v1.0.0
+```
+
+Для публикации отправьте в репозиторий тег формата `vMAJOR.MINOR.PATCH`. GitHub Actions соберёт обе версии DLL, проверит содержимое ZIP и приложит архив к GitHub Release.
 
 ## Вставка формулы
 
