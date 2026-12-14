@@ -3,7 +3,7 @@ name: AutoCAD release package
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: ['**']
     tags: ['v*']
 
 permissions:
