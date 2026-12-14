@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>7.3</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <AutoCADSdkVersion Condition="'$(AutoCADSdkVersion)' == ''">24.0.0</AutoCADSdkVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Compile against the API for AutoCAD 2021–2024, or 23.1.0 for AutoCAD 2020. -->
+    <PackageReference Include="AutoCAD.NET" Version="$(AutoCADSdkVersion)" ExcludeAssets="runtime" />
+    <PackageReference Include="AutoCAD.NET.Core" Version="$(AutoCADSdkVersion)" ExcludeAssets="runtime" />
+    <PackageReference Include="AutoCAD.NET.Model" Version="$(AutoCADSdkVersion)" ExcludeAssets="runtime" />
+    <PackageReference Include="WpfMath" Version="2.1.0" />
+  </ItemGroup>
+</Project>
