@@ -9,9 +9,9 @@ namespace AncAd.Latex2Cad
 
         // WpfMath 2.1 uses the legacy slots in XamlMath.Shared/Data/DefaultTexFont.xml.
         // Entries below are Unicode equivalents, indexed by slot minus the indicated start.
-        private const string MathItalicPunctuation = "ωεϑϖϱςϕ↼↽⇀⇁↩↪▷◁";
+        private const string MathItalicPunctuation = "ωεϑϖϱςφ↼↽⇀⇁↩↪▷◁";
         private const string GreekCapitals = "ΓΔΘΛΞΠΣΥΦΨ\0\0Ω"; // slots 161–173
-        private const string GreekLowercase = "αβγδϵζηθικλμνξπρστυφχψ"; // slots 174–195
+        private const string GreekLowercase = "αβγδϵζηθικλμνξπρστυϕχψ"; // slots 174–195
         private const string RomanExtended = "ﬀﬁﬂﬃﬄıȷ`´ˇ˘¯˚¸ßæœøÆŒØł¨"; // slots 174–196
         private const string ScriptCapitals = "𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵";
 

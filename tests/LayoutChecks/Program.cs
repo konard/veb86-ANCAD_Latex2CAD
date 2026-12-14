@@ -45,6 +45,8 @@ var operators = Render(@"\sum_{k=1}^{n}k + \int_0^1 x + \infty \leq \Omega \neq 
 Check(new[] { "∑", "∫", "∞", "≤", "Ω", "μ" }
     .All(symbol => operators.Text.Any(item => item.Text == symbol)), "operator variants and extended Unicode");
 Check(operators.Glyph("∫").FitToBox, "integral uses the extent of its display glyph");
+Check(Render(@"\phi\varphi").Text.Select(item => item.Text).SequenceEqual(new[] { "ϕ", "φ" }),
+    "straight and curly phi remain distinct");
 Check(Render(@"\overline{x}+\underline{y}+\cancel{z}").Lines.Count == 3, "other rules and diagonal stroke");
 var transformed = new RecordingRenderer(3.5);
 var testBox = new GlyphBox(font.GetDefaultCharInfo('x', TexStyle.Display).Value);
